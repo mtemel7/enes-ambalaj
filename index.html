@@ -20,6 +20,11 @@
     /* A4 Print Styles */
     #print-area { display: none; }
     @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
       body * { visibility: hidden !important; }
       #print-area, #print-area * { visibility: visible !important; }
       #print-area {
@@ -28,7 +33,7 @@
         left: 0; top: 0; width: 100%;
         background: #fff !important;
         color: #0f172a !important;
-        padding: 16px !important;
+        padding: 12px !important;
       }
       @page { size: A4; margin: 12mm; }
     }
@@ -131,6 +136,10 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
           Fiş &amp; Cari Hareketler
         </button>
+        <button data-tab="cekler" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+          Çek / Senet Portföyü
+        </button>
         <button data-tab="raporlar" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           Genel Raporlar
@@ -150,6 +159,7 @@
           <div class="text-[10px] text-slate-400">Aktif Kullanıcı</div>
           <div id="sidebar-user-name" class="font-bold text-white truncate">-</div>
         </div>
+        <button onclick="window.exportBackupJSON()" class="w-full py-2 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 rounded-lg font-semibold cursor-pointer">Tüm Verileri Yedekle (JSON)</button>
         <div class="flex gap-2">
           <button id="btn-change-name" class="flex-1 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-semibold cursor-pointer">Ad Değiştir</button>
           <button id="btn-logout" class="flex-1 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 rounded-lg font-semibold cursor-pointer">Çıkış</button>
@@ -199,28 +209,28 @@
     };
 
     const BRAND_LOGO_SVG = `
-      <svg height="40" viewBox="0 0 220 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
-        <g transform="translate(2, 2)">
-          <circle cx="24" cy="24" r="16" stroke="#DC2626" stroke-width="3"/>
-          <path d="M5 33C-1 26 9 13 24 9C39 5 49 12 43 21" stroke="#E11D48" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-          <path d="M43 15C49 22 39 35 24 39C9 43 -1 36 5 27" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-          <rect x="11" y="13" width="22" height="5" rx="1" transform="rotate(-32 11 13)" fill="#DC2626"/>
-          <rect x="15" y="21.5" width="16" height="5" rx="1" transform="rotate(-32 15 21.5)" fill="#1F2937"/>
-          <rect x="18" y="29" width="22" height="5" rx="1" transform="rotate(-32 18 29)" fill="#DC2626"/>
+      <svg height="44" viewBox="0 0 235 56" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
+        <g transform="translate(2, 4)">
+          <circle cx="24" cy="24" r="18" stroke="#DC2626" stroke-width="3.2" fill="#FFFFFF"/>
+          <path d="M5 32C-1 25 8 12 24 8C40 4 49 11 43 20" stroke="#E11D48" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <path d="M43 16C49 23 40 36 24 40C8 44 -1 37 5 28" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <rect x="11" y="13" width="23" height="5.2" rx="1.2" transform="rotate(-30 11 13)" fill="#DC2626"/>
+          <rect x="15" y="21.5" width="16" height="5.2" rx="1.2" transform="rotate(-30 15 21.5)" fill="#1F2937"/>
+          <rect x="18" y="29.5" width="23" height="5.2" rx="1.2" transform="rotate(-30 18 29.5)" fill="#DC2626"/>
         </g>
-        <text x="58" y="34" fill="#DC2626" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="26" letter-spacing="1">ENES</text>
-        <text x="134" y="33" fill="#1F2937" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="19">Ambalaj</text>
+        <text x="59" y="36" fill="#DC2626" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="27" letter-spacing="0.8">ENES</text>
+        <text x="138" y="35" fill="#1E293B" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="20">Ambalaj</text>
       </svg>
     `;
     const BRAND_LOGO_ICON_SVG = `
       <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
         <rect width="48" height="48" rx="12" fill="#FFFFFF"/>
-        <circle cx="24" cy="24" r="15" stroke="#DC2626" stroke-width="2.8"/>
-        <path d="M6 32C1 25 10 13 24 9C38 5 47 12 42 20" stroke="#E11D48" stroke-width="3" stroke-linecap="round" fill="none"/>
-        <path d="M42 16C47 23 38 35 24 39C10 43 1 36 6 28" stroke="#E11D48" stroke-width="2" stroke-linecap="round" fill="none"/>
-        <rect x="12" y="13.5" width="21" height="4.6" rx="1" transform="rotate(-32 12 13.5)" fill="#DC2626"/>
-        <rect x="15.5" y="21.5" width="15" height="4.6" rx="1" transform="rotate(-32 15.5 21.5)" fill="#1F2937"/>
-        <rect x="18.5" y="28.5" width="21" height="4.6" rx="1" transform="rotate(-32 18.5 28.5)" fill="#DC2626"/>
+        <circle cx="24" cy="24" r="15.5" stroke="#DC2626" stroke-width="3" fill="#FFFFFF"/>
+        <path d="M6 31C1 24 9 12 24 8.5C39 5 47 11.5 42 19.5" stroke="#E11D48" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <path d="M42 16.5C47 23.5 39 35.5 24 39C9 42.5 1 36 6 28" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <rect x="12" y="13.5" width="21" height="4.8" rx="1" transform="rotate(-30 12 13.5)" fill="#DC2626"/>
+        <rect x="15.5" y="21.5" width="15" height="4.8" rx="1" transform="rotate(-30 15.5 21.5)" fill="#1F2937"/>
+        <rect x="18.5" y="28.8" width="21" height="4.8" rx="1" transform="rotate(-30 18.5 28.8)" fill="#DC2626"/>
       </svg>
     `;
 
@@ -263,6 +273,10 @@
       cariTypeFilter: "ALL",
       teklifSearch: "",
       hareketFilter: "ALL",
+      hareketSearch: "",
+      hareketStartDate: "",
+      hareketEndDate: "",
+      cekFilter: "ALL",
       unsubs: [],
       chartInstance: null
     };
@@ -581,6 +595,7 @@
         case "cariler": el.innerHTML = viewCariler(); break;
         case "teklifler": el.innerHTML = viewTeklifler(); break;
         case "hareketler": el.innerHTML = viewHareketler(); break;
+        case "cekler": el.innerHTML = viewCekler(); break;
         case "raporlar": el.innerHTML = viewRaporlar(); break;
         case "notlar": el.innerHTML = viewNotlar(); break;
         case "loglar": el.innerHTML = viewLoglar(); break;
@@ -676,7 +691,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                   ${recent.length === 0 ? `<tr><td colspan="4" class="p-6 text-center text-slate-400">Henüz hareket bulunmuyor.</td></tr>` : recent.map((h) => `
-                    <tr class="hover:bg-slate-50">
+                    <tr ondblclick="window.openHareketDetay('${h.id}')" class="hover:bg-blue-50/40 cursor-pointer transition" title="Detay için çift tıklayın">
                       <td class="px-5 py-3 whitespace-nowrap">${fmtDate(h.date)}</td>
                       <td class="px-5 py-3 font-semibold">${esc(h.docNo)} <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] ${h.type === 'TAHSILAT' ? 'bg-emerald-50 text-emerald-700' : h.type === 'SATIS' ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-600'}">${h.type}</span></td>
                       <td class="px-5 py-3 font-medium text-slate-900">${esc(h.cariName)}</td>
@@ -824,6 +839,20 @@
         const inp = document.getElementById("teklif-search-input");
         if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
       }
+      if (e.target.id === "har-search-input") {
+        state.hareketSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const inp = document.getElementById("har-search-input");
+        if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+      }
+    });
+    document.addEventListener("change", (e) => {
+      if (e.target.id === "cari-type-filter") { state.cariTypeFilter = e.target.value; render(); }
+      if (e.target.id === "har-type-filter") { state.hareketFilter = e.target.value; render(); }
+      if (e.target.id === "har-start-date") { state.hareketStartDate = e.target.value; render(); }
+      if (e.target.id === "har-end-date") { state.hareketEndDate = e.target.value; render(); }
+      if (e.target.id === "cek-status-filter") { state.cekFilter = e.target.value; render(); }
     });
     document.addEventListener("change", (e) => {
       if (e.target.id === "cari-type-filter") { state.cariTypeFilter = e.target.value; render(); }
@@ -889,8 +918,12 @@
 
     // --- 4. HAREKETLER VIEW ---
     function viewHareketler() {
+      const q = (state.hareketSearch || "").toLowerCase();
       const list = state.hareketler
         .filter((h) => state.hareketFilter === "ALL" || h.type === state.hareketFilter)
+        .filter((h) => !q || (h.docNo || "").toLowerCase().includes(q) || (h.cariName || "").toLowerCase().includes(q) || (h.note || "").toLowerCase().includes(q))
+        .filter((h) => !state.hareketStartDate || (h.date || "") >= state.hareketStartDate)
+        .filter((h) => !state.hareketEndDate || (h.date || "") <= state.hareketEndDate)
         .sort((a, b) => (b.date || b.createdAt || "").localeCompare(a.date || a.createdAt || ""));
 
       return `
@@ -898,7 +931,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Fiş &amp; Cari Hareketler</h1>
-              <p class="text-xs text-slate-500 mt-0.5">Satış fişi, alış fişi, tahsilat ve ödeme makbuzları.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Satıra <strong>çift tıklayarak</strong> fiş/makbuz içeriğini detaylı görebilir ve A4 yazdırabilirsiniz.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="window.openHareketModal('SATIS')" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold cursor-pointer">+ Satış Fişi</button>
@@ -908,7 +941,10 @@
             </div>
           </div>
 
-          <div class="flex justify-end">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="har-search-input" value="${esc(state.hareketSearch)}" placeholder="Belge No, cari adı veya açıklama ara..." class="flex-1 px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input id="har-start-date" type="date" value="${esc(state.hareketStartDate)}" class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs" title="Başlangıç Tarihi" />
+            <input id="har-end-date" type="date" value="${esc(state.hareketEndDate)}" class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs" title="Bitiş Tarihi" />
             <select id="har-type-filter" class="px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold">
               <option value="ALL" ${state.hareketFilter === 'ALL' ? 'selected' : ''}>Tüm İşlemler</option>
               <option value="SATIS" ${state.hareketFilter === 'SATIS' ? 'selected' : ''}>Satış Fişleri</option>
@@ -933,15 +969,16 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                   ${list.length === 0 ? `<tr><td colspan="6" class="p-8 text-center text-slate-400">Kayıtlı hareket yok.</td></tr>` : list.map((h) => `
-                    <tr class="hover:bg-slate-50">
+                    <tr ondblclick="window.openHareketDetay('${h.id}')" class="hover:bg-blue-50/40 cursor-pointer transition" title="Detay için çift tıklayın">
                       <td class="px-5 py-3 whitespace-nowrap">${fmtDate(h.date)}</td>
                       <td class="px-4 py-3"><div class="font-bold">${esc(h.docNo)}</div><div class="text-[10px] text-slate-400">${h.type}</div></td>
                       <td class="px-4 py-3 font-medium text-slate-900">${esc(h.cariName)}</td>
                       <td class="px-4 py-3 text-slate-500 max-w-[180px] truncate">${esc(h.note || h.paymentMethod || "-")}</td>
                       <td class="px-4 py-3 text-right font-extrabold tabular-nums ${h.type === 'TAHSILAT' ? 'text-emerald-600' : h.type === 'ODEME' ? 'text-rose-600' : 'text-slate-900'}">${fmt(h.grandTotal, h.currency)}</td>
                       <td class="px-5 py-3 text-right whitespace-nowrap space-x-1">
-                        <button onclick="window.printHareketA4('${h.id}')" class="px-2.5 py-1 bg-slate-900 text-white rounded-lg text-[10px] font-semibold cursor-pointer">A4</button>
-                        <button onclick="window.deleteRecord('hareketler', '${h.id}', '${esc(h.docNo)}')" class="px-2 py-1 bg-rose-50 text-rose-600 rounded-lg text-[10px] font-semibold cursor-pointer">Sil</button>
+                        <button onclick="event.stopPropagation(); window.openHareketDetay('${h.id}')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-[10px] font-semibold cursor-pointer">Detay</button>
+                        <button onclick="event.stopPropagation(); window.printHareketA4('${h.id}')" class="px-2.5 py-1 bg-slate-900 text-white rounded-lg text-[10px] font-semibold cursor-pointer">A4</button>
+                        <button onclick="event.stopPropagation(); window.deleteRecord('hareketler', '${h.id}', '${esc(h.docNo)}')" class="px-2 py-1 bg-rose-50 text-rose-600 rounded-lg text-[10px] font-semibold cursor-pointer">Sil</button>
                       </td>
                     </tr>
                   `).join("")}
@@ -953,147 +990,75 @@
       `;
     }
 
-    // --- 5. GENEL RAPORLAR VIEW ---
-    function viewRaporlar() {
-      const s = getGlobalStats();
-      const borcluCariler = state.cariler.map((c) => ({ ...c, ...getCariStats(c) })).filter((c) => c.bakiye > 0).sort((a, b) => b.bakiye - a.bakiye);
-      const alacakliCariler = state.cariler.map((c) => ({ ...c, ...getCariStats(c) })).filter((c) => c.bakiye < 0).sort((a, b) => a.bakiye - b.bakiye);
+    // --- 4.5. ÇEK / SENET PORTFÖYÜ VIEW ---
+    function viewCekler() {
+      const cekList = state.hareketler
+        .filter((h) => h.paymentMethod === "Çek" || h.paymentMethod === "Senet")
+        .filter((h) => state.cekFilter === "ALL" || (h.checkStatus || "PORTFÖYDE") === state.cekFilter)
+        .sort((a, b) => (a.checkDueDate || "9999-99-99").localeCompare(b.checkDueDate || "9999-99-99"));
+
+      const statusOptions = ["PORTFÖYDE", "BANKADA", "TAHSİL EDİLDİ", "CİRO EDİLDİ", "KARŞILIKSIZ"];
+      const badgeCls = (s) => {
+        if (s === "TAHSİL EDİLDİ") return "bg-emerald-50 text-emerald-700";
+        if (s === "KARŞILIKSIZ") return "bg-rose-50 text-rose-700";
+        if (s === "BANKADA") return "bg-blue-50 text-blue-700";
+        if (s === "CİRO EDİLDİ") return "bg-purple-50 text-purple-700";
+        return "bg-amber-50 text-amber-700";
+      };
+
+      const totalTutar = cekList.reduce((sum, x) => sum + (Number(x.grandTotal) || 0), 0);
 
       return `
-        <div class="space-y-6">
+        <div class="space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Genel Raporlar</h1>
-              <p class="text-xs text-slate-500 mt-0.5">Alacak/Borç özetleri, toplam işlem hacmi ve yazdırılabilir A4 genel rapor.</p>
+              <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Çek / Senet Portföyü</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Vade sırasına göre tüm çek ve senetlerin durumunu tek tıkla yönetin.</p>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="window.exportGenelRaporCSV()" class="px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-semibold text-slate-700 cursor-pointer">Excel (CSV) İndir</button>
-              <button onclick="window.printGenelRaporA4()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold cursor-pointer">Genel Rapor Yazdır (A4)</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-              <div class="text-xs font-semibold text-slate-500 uppercase">Toplam Satış</div>
-              <div class="text-xl font-extrabold text-blue-600 mt-2 tabular-nums">${fmt(s.toplamSatis)}</div>
-            </div>
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-              <div class="text-xs font-semibold text-slate-500 uppercase">Toplam Tahsilat</div>
-              <div class="text-xl font-extrabold text-emerald-600 mt-2 tabular-nums">${fmt(s.toplamTahsilat)}</div>
-            </div>
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-              <div class="text-xs font-semibold text-slate-500 uppercase">Toplam Alış</div>
-              <div class="text-xl font-extrabold text-slate-800 mt-2 tabular-nums">${fmt(s.toplamAlis)}</div>
-            </div>
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-              <div class="text-xs font-semibold text-slate-500 uppercase">Toplam Ödeme</div>
-              <div class="text-xl font-extrabold text-rose-600 mt-2 tabular-nums">${fmt(s.toplamOdeme)}</div>
+            <div class="flex items-center gap-2">
+              <div class="px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700">Toplam: <span class="text-blue-700 tabular-nums">${fmt(totalTutar)}</span></div>
+              <select id="cek-status-filter" class="px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold">
+                <option value="ALL" ${state.cekFilter === 'ALL' ? 'selected' : ''}>Tüm Durumlar</option>
+                ${statusOptions.map((st) => `<option value="${st}" ${state.cekFilter === st ? 'selected' : ''}>${st}</option>`).join("")}
+              </select>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-              <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-emerald-50/50">
-                <h2 class="font-bold text-slate-800 text-sm">Alacaklı Olduğumuz Cariler (${borcluCariler.length})</h2>
-                <span class="text-xs font-extrabold text-emerald-700 tabular-nums">${fmt(s.toplamAlacak)}</span>
-              </div>
-              <div class="divide-y divide-slate-100 max-h-96 overflow-y-auto">
-                ${borcluCariler.length === 0 ? `<div class="p-6 text-center text-xs text-slate-400">Alacaklı olunan cari bulunmuyor.</div>` : borcluCariler.map((c) => `
-                  <div onclick="window.openCariDetay('${c.id}')" class="px-5 py-3 flex items-center justify-between hover:bg-slate-50 cursor-pointer text-xs">
-                    <div>
-                      <div class="font-bold text-slate-900">${esc(c.name)}</div>
-                      <div class="text-[11px] text-slate-400">${esc(c.type || "MÜŞTERİ")} • ${esc(c.phone || "-")}</div>
-                    </div>
-                    <div class="font-extrabold text-emerald-600 tabular-nums">${fmt(c.bakiye)}</div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-              <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-rose-50/50">
-                <h2 class="font-bold text-slate-800 text-sm">Borçlu Olduğumuz Cariler (${alacakliCariler.length})</h2>
-                <span class="text-xs font-extrabold text-rose-700 tabular-nums">${fmt(s.toplamBorc)}</span>
-              </div>
-              <div class="divide-y divide-slate-100 max-h-96 overflow-y-auto">
-                ${alacakliCariler.length === 0 ? `<div class="p-6 text-center text-xs text-slate-400">Borçlu olunan cari bulunmuyor.</div>` : alacakliCariler.map((c) => `
-                  <div onclick="window.openCariDetay('${c.id}')" class="px-5 py-3 flex items-center justify-between hover:bg-slate-50 cursor-pointer text-xs">
-                    <div>
-                      <div class="font-bold text-slate-900">${esc(c.name)}</div>
-                      <div class="text-[11px] text-slate-400">${esc(c.type || "TEDARİKÇİ")} • ${esc(c.phone || "-")}</div>
-                    </div>
-                    <div class="font-extrabold text-rose-600 tabular-nums">${fmt(Math.abs(c.bakiye))}</div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // --- 6. NOTLAR & HATIRLATMALAR VIEW ---
-    function viewNotlar() {
-      const list = [...state.notlar].sort((a, b) => (a.done === b.done ? (b.createdAt || "").localeCompare(a.createdAt || "") : a.done ? 1 : -1));
-      return `
-        <div class="space-y-5">
-          <div class="flex items-center justify-between">
-            <div>
-              <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Notlar &amp; Hatırlatmalar</h1>
-              <p class="text-xs text-slate-500 mt-0.5">Ekip içi ortak notlar ve ödeme/iş hatırlatmaları.</p>
-            </div>
-            <button onclick="window.openNotModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold cursor-pointer">+ Not Ekle</button>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${list.length === 0 ? `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-xs text-slate-400">Henüz not eklenmedi.</div>` : list.map((n) => `
-              <div class="bg-white p-4 rounded-2xl border ${n.done ? 'border-slate-100 opacity-60' : 'border-slate-200'} shadow-xs flex flex-col gap-2">
-                <div class="flex items-start justify-between gap-2">
-                  <h3 class="font-bold text-sm text-slate-900 ${n.done ? 'line-through' : ''}">${esc(n.title)}</h3>
-                  <button onclick="window.toggleNotDone('${n.id}', ${!n.done})" class="text-[10px] font-bold px-2 py-1 rounded-lg ${n.done ? 'bg-slate-100 text-slate-600' : 'bg-emerald-50 text-emerald-700'} cursor-pointer">${n.done ? 'Geri Al' : 'Tamamlandı'}</button>
-                </div>
-                <p class="text-xs text-slate-600 whitespace-pre-line flex-1">${esc(n.content)}</p>
-                <div class="flex items-center justify-between text-[10px] text-slate-400 pt-2 border-t border-slate-100">
-                  <span>${n.dueDate ? `Tarih: ${fmtDate(n.dueDate)}` : fmtDate(n.createdAt)}</span>
-                  <button onclick="window.deleteRecord('notlar', '${n.id}', '${esc(n.title)}')" class="text-rose-500 font-semibold cursor-pointer">Sil</button>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    // --- 7. LOG KAYITLARI VIEW ---
-    function viewLoglar() {
-      const list = [...state.loglar].sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
-      return `
-        <div class="space-y-5">
-          <div>
-            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Log Kayıtları (Kim Ne Yaptı?)</h1>
-            <p class="text-xs text-slate-500 mt-0.5">Sistemde yapılan tüm ekleme, silme ve güncelleme hareketlerinin geçmişi.</p>
-          </div>
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
             <div class="overflow-x-auto">
-              <table class="w-full text-xs text-left min-w-[600px]">
+              <table class="w-full text-xs text-left min-w-[700px]">
                 <thead class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase text-slate-500">
                   <tr>
-                    <th class="px-5 py-3">Tarih / Saat</th>
-                    <th class="px-4 py-3">Kullanıcı</th>
-                    <th class="px-4 py-3">İşlem</th>
-                    <th class="px-4 py-3">Modül</th>
-                    <th class="px-5 py-3">Detay</th>
+                    <th class="px-5 py-3">Vade Tarihi</th>
+                    <th class="px-4 py-3">Tür / No</th>
+                    <th class="px-4 py-3">Banka / Keşideci</th>
+                    <th class="px-4 py-3">Cari</th>
+                    <th class="px-4 py-3 text-right">Tutar</th>
+                    <th class="px-4 py-3">Durum</th>
+                    <th class="px-5 py-3 text-right">İşlem</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
-                  ${list.length === 0 ? `<tr><td colspan="5" class="p-8 text-center text-slate-400">Henüz log kaydı yok.</td></tr>` : list.map((l) => `
-                    <tr class="hover:bg-slate-50">
-                      <td class="px-5 py-3 whitespace-nowrap text-slate-500">${l.createdAt ? new Date(l.createdAt).toLocaleString("tr-TR") : "-"}</td>
-                      <td class="px-4 py-3 font-bold text-slate-900">${esc(l.userName || "-")}</td>
-                      <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${l.action === 'SİLME' ? 'bg-rose-50 text-rose-700' : l.action === 'EKLEME' ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700'}">${esc(l.action)}</span></td>
-                      <td class="px-4 py-3 font-medium">${esc(l.module)}</td>
-                      <td class="px-5 py-3 text-slate-600">${esc(l.details)}</td>
-                    </tr>
-                  `).join("")}
+                  ${cekList.length === 0 ? `<tr><td colspan="7" class="p-8 text-center text-slate-400">Kayıtlı çek veya senet bulunmuyor.</td></tr>` : cekList.map((h) => {
+                    const st = h.checkStatus || "PORTFÖYDE";
+                    return `
+                      <tr ondblclick="window.openHareketDetay('${h.id}')" class="hover:bg-blue-50/40 cursor-pointer transition">
+                        <td class="px-5 py-3 font-bold text-slate-900 whitespace-nowrap">${fmtDate(h.checkDueDate)}</td>
+                        <td class="px-4 py-3"><div class="font-semibold">${esc(h.paymentMethod)}</div><div class="text-[10px] text-slate-400">${esc(h.checkNo || h.docNo)}</div></td>
+                        <td class="px-4 py-3"><div class="font-medium">${esc(h.checkBank || "-")}</div><div class="text-[10px] text-slate-400">${esc(h.checkDrawer || "-")}</div></td>
+                        <td class="px-4 py-3">${esc(h.cariName)}</td>
+                        <td class="px-4 py-3 text-right font-extrabold tabular-nums">${fmt(h.grandTotal, h.currency)}</td>
+                        <td class="px-4 py-3" onclick="event.stopPropagation()">
+                          <select onchange="window.updateCheckStatus('${h.id}', this.value)" class="px-2 py-1 rounded-lg text-[10px] font-bold border border-slate-200 ${badgeCls(st)} cursor-pointer">
+                            ${statusOptions.map((opt) => `<option value="${opt}" ${st === opt ? 'selected' : ''}>${opt}</option>`).join("")}
+                          </select>
+                        </td>
+                        <td class="px-5 py-3 text-right whitespace-nowrap">
+                          <button onclick="event.stopPropagation(); window.printHareketA4('${h.id}')" class="px-2.5 py-1 bg-slate-900 text-white rounded-lg text-[10px] font-semibold cursor-pointer">Makbuz A4</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")}
                 </tbody>
               </table>
             </div>
@@ -1102,78 +1067,30 @@
       `;
     }
 
-    // --- MODALS & ACTIONS ---
-    window.openCariModal = (id = "") => {
-      const c = id ? state.cariler.find((x) => x.id === id) || {} : {};
-      openModal(id ? "Cari Düzenle" : "Yeni Cari Ekle", `
-        <form id="cari-form" class="space-y-3.5 text-xs">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">Firma / Cari Adı *</label>
-              <input name="name" value="${esc(c.name || "")}" required class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">Cari Türü</label>
-              <select name="type" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
-                <option value="MÜŞTERİ" ${(c.type || 'MÜŞTERİ') === 'MÜŞTERİ' ? 'selected' : ''}>Müşteri</option>
-                <option value="TEDARİKÇİ" ${c.type === 'TEDARİKÇİ' ? 'selected' : ''}>Tedarikçi</option>
-              </select>
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">Yetkili Kişi</label>
-              <input name="contact" value="${esc(c.contact || "")}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">Telefon (WhatsApp için)</label>
-              <input name="phone" value="${esc(c.phone || "")}" placeholder="0532 000 00 00" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">Vergi Dairesi</label>
-              <input name="taxOffice" value="${esc(c.taxOffice || "")}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">Vergi No / TC</label>
-              <input name="taxNo" value="${esc(c.taxNo || "")}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
-            </div>
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">Adres</label>
-            <input name="address" value="${esc(c.address || "")}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">Açılış / Devir Bakiyesi (₺ — Borç için +, Alacaklıysa -)</label>
-            <input name="openingBalance" type="text" inputmode="decimal" value="${c.openingBalance ?? 0}" placeholder="0,00" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
-          </div>
-          <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="window.closeModal()" class="px-4 py-2 bg-slate-100 rounded-xl font-semibold text-slate-600 cursor-pointer">İptal</button>
-            <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold cursor-pointer">Kaydet</button>
-          </div>
-        </form>
-      `);
-      document.getElementById("cari-form").onsubmit = async (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const payload = {
-          name: fd.get("name").trim(),
-          type: fd.get("type"),
-          contact: fd.get("contact").trim(),
-          phone: fd.get("phone").trim(),
-          taxOffice: fd.get("taxOffice").trim(),
-          taxNo: fd.get("taxNo").trim(),
-          address: fd.get("address").trim(),
-          openingBalance: parseMoney(fd.get("openingBalance"))
-        };
-        if (id) {
-          await updateDoc(docRef("cariler", id), payload);
-          await addLog("GÜNCELLEME", "Cari", `${payload.name} güncellendi.`);
-          toast("Cari güncellendi.");
-        } else {
-          await addDoc(colRef("cariler"), { ...payload, createdAt: new Date().toISOString() });
-          await addLog("EKLEME", "Cari", `${payload.name} oluşturuldu.`);
-          toast("Yeni cari eklendi.");
-        }
-        window.closeModal();
+    window.updateCheckStatus = async (id, status) => {
+      await updateDoc(docRef("hareketler", id), { checkStatus: status });
+      await addLog("GÜNCELLEME", "Çek/Senet", `Çek/Senet durumu ${status} olarak güncellendi.`);
+      toast(`Durum "${status}" olarak güncellendi.`);
+    };
+
+    window.exportBackupJSON = () => {
+      const backup = {
+        exportedAt: new Date().toISOString(),
+        company: COMPANY.name,
+        cariler: state.cariler,
+        teklifler: state.teklifler,
+        hareketler: state.hareketler,
+        notlar: state.notlar,
+        loglar: state.loglar
       };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `enes-ambalaj-yedek-${todayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("Tüm verilerin yedeği indirildi.");
     };
 
     window.deleteRecord = (col, id, label) => {
@@ -1230,7 +1147,7 @@
           <div class="flex flex-wrap gap-2">
             <button onclick="window.closeModal(); window.openHareketModal('SATIS', '${c.id}')" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold cursor-pointer">+ Fiş Kes</button>
             <button onclick="window.closeModal(); window.openHareketModal('TAHSILAT', '${c.id}')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold cursor-pointer">+ Tahsilat Al</button>
-            <button onclick="window.printEkstreA4('${c.id}')" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold cursor-pointer">Ekstre Yazdır (A4)</button>
+            <button onclick="window.openEkstreOptionsModal('${c.id}')" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold cursor-pointer">Ekstre Yazdır (A4)</button>
             <button onclick="window.exportCariEkstreCSV('${c.id}')" class="px-3.5 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 rounded-xl text-xs font-semibold cursor-pointer">Excel (CSV)</button>
             ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" rel="noopener" class="px-3.5 py-2 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-semibold inline-flex items-center">WhatsApp Hatırlat</a>` : ""}
           </div>
@@ -1261,7 +1178,7 @@
                     <td class="p-2.5 text-right">-</td>
                   </tr>
                   ${ledger.rows.length === 0 ? `<tr><td colspan="7" class="p-5 text-center text-slate-400">Hareket bulunmuyor.</td></tr>` : ledger.rows.map((h) => `
-                    <tr class="hover:bg-slate-50">
+                    <tr ondblclick="window.openHareketDetay('${h.id}')" class="hover:bg-blue-50/40 cursor-pointer transition" title="Detay için çift tıklayın">
                       <td class="p-2.5 whitespace-nowrap">${fmtDate(h.date)}</td>
                       <td class="p-2.5"><div class="font-semibold">${esc(h.docNo || "-")}</div><div class="text-[10px] text-slate-400">${h.type}</div></td>
                       <td class="p-2.5 text-slate-500 max-w-[160px] truncate">${esc(h.note || h.paymentMethod || "-")}</td>
@@ -1271,7 +1188,7 @@
                         ${fmt(Math.abs(h.kalan), h.currency)}
                         <div class="text-[9px] font-semibold">${h.kalan > 0 ? 'Kaldı (Alacak)' : h.kalan < 0 ? 'Borcumuz' : 'Kapandı'}</div>
                       </td>
-                      <td class="p-2.5 text-right"><button onclick="window.printHareketA4('${h.id}')" class="px-2 py-1 bg-slate-900 text-white rounded text-[10px] font-semibold cursor-pointer">A4</button></td>
+                      <td class="p-2.5 text-right"><button onclick="event.stopPropagation(); window.printHareketA4('${h.id}')" class="px-2 py-1 bg-slate-900 text-white rounded text-[10px] font-semibold cursor-pointer">A4</button></td>
                     </tr>
                   `).join("")}
                 </tbody>
@@ -1282,118 +1199,146 @@
       `, "max-w-4xl");
     };
 
-    window.openTeklifModal = () => {
-      const cariOpts = state.cariler.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
-      openModal("Yeni Teklif / Proforma Fatura", `
-        <form id="teklif-form" class="space-y-3.5 text-xs">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-blue-50/50 border border-blue-100 p-3 rounded-xl">
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">Kayıtlı Cari Seç (Opsiyonel)</label>
-              <select name="cariId" id="tek-cari-select" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
-                <option value="">— Kayıtsız / Hızlı İsim Yaz —</option>${cariOpts}
-              </select>
+    window.openHareketDetay = (id) => {
+      const h = state.hareketler.find((x) => x.id === id);
+      if (!h) return;
+      const isItem = h.items && h.items.length > 0;
+      const isCheck = h.paymentMethod === "Çek" || h.paymentMethod === "Senet";
+      const rows = isItem ? h.items.map((it, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2.5 text-slate-400">${i + 1}</td>
+          <td class="p-2.5 font-semibold text-slate-900">${esc(it.name)}</td>
+          <td class="p-2.5 text-right whitespace-nowrap">${it.qty} ${esc(it.unit || "Adet")}</td>
+          <td class="p-2.5 text-right tabular-nums">${fmt(it.unitPrice, h.currency)}</td>
+          <td class="p-2.5 text-right font-bold tabular-nums">${fmt(it.qty * it.unitPrice, h.currency)}</td>
+        </tr>
+      `).join("") : "";
+
+      openModal(`Belge Detayı: ${h.docNo || h.type}`, `
+        <div class="space-y-4 text-xs">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div><span class="text-slate-400 block text-[10px] font-bold uppercase">Cari / Firma</span><strong class="text-slate-900 text-sm">${esc(h.cariName)}</strong></div>
+            <div><span class="text-slate-400 block text-[10px] font-bold uppercase">Belge No / Tarih</span><strong class="text-slate-800">${esc(h.docNo || "-")} • ${fmtDate(h.date)}</strong></div>
+            <div><span class="text-slate-400 block text-[10px] font-bold uppercase">İşlem Türü</span><span class="inline-block mt-0.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">${esc(h.type)}</span></div>
+          </div>
+
+          ${isItem ? `
+            <div class="border border-slate-200 rounded-xl overflow-x-auto">
+              <table class="w-full text-xs text-left min-w-[460px]">
+                <thead class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase text-slate-500">
+                  <tr>
+                    <th class="p-2.5">#</th>
+                    <th class="p-2.5">Ürün / Hizmet</th>
+                    <th class="p-2.5 text-right">Miktar</th>
+                    <th class="p-2.5 text-right">Birim Fiyat</th>
+                    <th class="p-2.5 text-right">Toplam</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">${rows}</tbody>
+              </table>
             </div>
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">veya Müşteri / Firma Adı Yaz *</label>
-              <input name="manualCariName" id="tek-manual-name" placeholder="Örn: Yılmaz Tekstil" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+          ` : isCheck ? `
+            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4 space-y-2">
+              <div class="font-bold text-rose-700">${esc(h.paymentMethod)} Detay Bilgileri</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-700">
+                <div><strong>Banka:</strong> ${esc(h.checkBank || "-")}</div>
+                <div><strong>No:</strong> ${esc(h.checkNo || "-")}</div>
+                <div><strong>Vade Tarihi:</strong> ${fmtDate(h.checkDueDate)}</div>
+                <div><strong>Keşideci:</strong> ${esc(h.checkDrawer || h.cariName || "-")}</div>
+                <div><strong>Durum:</strong> ${esc(h.checkStatus || "PORTFÖYDE")}</div>
+              </div>
+            </div>
+          ` : `
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 text-slate-800">
+              <strong>Ödeme Yöntemi:</strong> ${esc(h.paymentMethod || "-")}
+            </div>
+          `}
+
+          ${h.note ? `<div class="p-3 bg-amber-50/70 border border-amber-100 rounded-xl text-slate-700"><strong class="block text-[10px] uppercase text-amber-800 mb-0.5">Açıklama / Not</strong>${esc(h.note)}</div>` : ""}
+
+          <div class="flex justify-end">
+            <div class="w-full sm:w-64 bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5">
+              ${isItem ? `<div class="flex justify-between text-slate-600"><span>Ara Toplam:</span><strong class="tabular-nums">${fmt(h.subTotal, h.currency)}</strong></div>
+              <div class="flex justify-between text-slate-600"><span>KDV (%${h.vatRate || 0}):</span><strong class="tabular-nums">${fmt(h.vatTotal, h.currency)}</strong></div>` : ""}
+              <div class="flex justify-between ${isItem ? 'border-t border-slate-300 pt-2' : ''} text-sm font-extrabold text-slate-900"><span>Genel Toplam:</span><span class="text-blue-700 tabular-nums">${fmt(h.grandTotal, h.currency)}</span></div>
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block font-semibold text-slate-600 mb-1">Teklif No</label>
-              <input name="quoteNo" value="TEK-${Math.floor(1000 + Math.random() * 9000)}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-600 mb-1">Tarih</label>
-              <input name="date" type="date" value="${todayStr()}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
-            </div>
+
+          <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-slate-100">
+            ${h.cariId ? `<button onclick="window.openCariDetay('${h.cariId}')" class="px-3.5 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 rounded-xl font-semibold cursor-pointer">Cariye Git</button>` : ""}
+            <button onclick="window.printHareketA4('${h.id}')" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-semibold cursor-pointer">A4 Yazdır</button>
+            <button onclick="window.closeModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold cursor-pointer">Kapat</button>
           </div>
-          <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/70 space-y-2">
-            <div class="flex justify-between items-center">
-              <span class="font-bold text-slate-700">Ürün / Hizmet Kalemleri</span>
-              <button type="button" id="add-tek-row" class="text-[11px] font-semibold text-blue-600 hover:underline cursor-pointer">+ Kalem Ekle</button>
-            </div>
-            <div id="tek-items" class="space-y-2"></div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block font-semibold text-slate-600 mb-1">KDV (%)</label>
-              <input name="vatRate" type="number" value="20" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-600 mb-1">Para Birimi</label>
-              <select name="currency" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
-                <option value="TRY">TRY (₺)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option>
-              </select>
-            </div>
-          </div>
+        </div>
+      `, "max-w-2xl");
+    };
+
+    window.openEkstreOptionsModal = (id) => {
+      const c = state.cariler.find((x) => x.id === id);
+      if (!c) return;
+      openModal(`Ekstre Yazdır: ${c.name}`, `
+        <form id="ekstre-opt-form" class="space-y-4 text-xs">
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Notlar / Şartlar</label>
-            <textarea name="note" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="Ödeme vadesi, teslim süresi vb."></textarea>
+            <label class="block font-bold text-slate-700 mb-2">Rapor Tipi</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="flex items-start gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
+                <input type="radio" name="mode" value="ozet" checked class="mt-0.5" />
+                <div>
+                  <div class="font-bold text-slate-900">Özet Ekstre</div>
+                  <div class="text-[10px] text-slate-500">Her işlem tek satır (Borç, Ödenen, Kalan Bakiye)</div>
+                </div>
+              </label>
+              <label class="flex items-start gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
+                <input type="radio" name="mode" value="detay" class="mt-0.5" />
+                <div>
+                  <div class="font-bold text-slate-900">Detaylı Ekstre</div>
+                  <div class="text-[10px] text-slate-500">Fiş kalemleri ve çek/senet bilgileri dahil</div>
+                </div>
+              </label>
+            </div>
           </div>
-          <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="window.closeModal()" class="px-4 py-2 bg-slate-100 rounded-xl font-semibold text-slate-600 cursor-pointer">İptal</button>
-            <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold cursor-pointer">Teklifi Kaydet</button>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Başlangıç Tarihi</label>
+              <input type="date" name="startDate" id="eks-start" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Bitiş Tarihi</label>
+              <input type="date" name="endDate" id="eks-end" value="${todayStr()}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" id="eks-preset-all" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg font-semibold cursor-pointer">Tümü</button>
+            <button type="button" id="eks-preset-month" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg font-semibold cursor-pointer">Bu Ay</button>
+            <button type="button" id="eks-preset-year" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg font-semibold cursor-pointer">Bu Yıl</button>
+          </div>
+          <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <button type="button" onclick="window.closeModal()" class="px-4 py-2 bg-slate-100 rounded-xl font-semibold cursor-pointer">İptal</button>
+            <button type="submit" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-semibold cursor-pointer">A4 Önizle &amp; Yazdır</button>
           </div>
         </form>
-      `, "max-w-3xl");
+      `, "max-w-md");
 
-      const container = document.getElementById("tek-items");
-      const addRow = () => {
-        const div = document.createElement("div");
-        div.className = "grid grid-cols-12 gap-2 items-end tek-row bg-white p-2 rounded-lg border border-slate-200";
-        div.innerHTML = `
-          <div class="col-span-5"><label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Ürün / Hizmet</label><input placeholder="Örn: Şeffaf PVC Çanta" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg t-name" required /></div>
-          <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Miktar</label><input type="text" inputmode="decimal" value="1" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg t-qty" required /></div>
-          <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Birim</label><input value="Adet" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg t-unit" /></div>
-          <div class="col-span-3"><label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Birim Fiyat (₺)</label><input type="text" inputmode="decimal" value="0" placeholder="12,50" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg t-price" required /></div>
-        `;
-        container.appendChild(div);
+      const startEl = document.getElementById("eks-start");
+      const endEl = document.getElementById("eks-end");
+      document.getElementById("eks-preset-all").onclick = () => { startEl.value = ""; endEl.value = ""; };
+      document.getElementById("eks-preset-month").onclick = () => {
+        const d = new Date();
+        startEl.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`;
+        endEl.value = todayStr();
       };
-      addRow();
-      document.getElementById("add-tek-row").onclick = addRow;
-
-      document.getElementById("teklif-form").onsubmit = async (e) => {
+      document.getElementById("eks-preset-year").onclick = () => {
+        startEl.value = `${new Date().getFullYear()}-01-01`;
+        endEl.value = todayStr();
+      };
+      document.getElementById("ekstre-opt-form").onsubmit = (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
-        const cariId = fd.get("cariId") || "";
-        const selectedCari = cariId ? state.cariler.find((c) => c.id === cariId) : null;
-        const manualName = (fd.get("manualCariName") || "").trim();
-        const cariName = selectedCari ? selectedCari.name : manualName;
-        if (!cariName) {
-          toast("Lütfen kayıtlı bir cari seçin veya firma adı yazın.", "error");
-          return;
-        }
-        const quoteNo = (fd.get("quoteNo") || "").trim() || `TEK-${Math.floor(1000 + Math.random() * 9000)}`;
-        const items = [...document.querySelectorAll(".tek-row")].map((r) => ({
-          name: r.querySelector(".t-name").value.trim(),
-          qty: parseMoney(r.querySelector(".t-qty").value),
-          unit: r.querySelector(".t-unit").value.trim() || "Adet",
-          unitPrice: parseMoney(r.querySelector(".t-price").value)
-        }));
-        const subTotal = items.reduce((s, it) => s + it.qty * it.unitPrice, 0);
-        const vatRate = Number(fd.get("vatRate")) || 0;
-        const vatTotal = subTotal * (vatRate / 100);
-        const grandTotal = subTotal + vatTotal;
-
-        await addDoc(colRef("teklifler"), {
-          quoteNo,
-          cariId,
-          cariName,
-          date: fd.get("date") || todayStr(),
-          currency: fd.get("currency") || "TRY",
-          items,
-          subTotal,
-          vatRate,
-          vatTotal,
-          grandTotal,
-          note: (fd.get("note") || "").trim(),
-          status: "PENDING",
-          createdAt: new Date().toISOString()
-        });
-        await addLog("EKLEME", "Teklif", `${quoteNo} nolu teklif (${cariName}) oluşturuldu.`);
-        toast("Teklif kaydedildi.");
+        const mode = fd.get("mode");
+        const startDate = fd.get("startDate") || "";
+        const endDate = fd.get("endDate") || "";
         window.closeModal();
+        window.printEkstreA4(id, { mode, startDate, endDate });
       };
     };
 
@@ -1906,81 +1851,87 @@
             <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>KDV (%${t.vatRate || 0}):</span><strong>${fmt(t.vatTotal, t.currency)}</strong></div>
             <div style="display:flex;justify-content:space-between;border-top:2px solid #0f172a;padding-top:6px;font-size:14px;font-weight:800;"><span>Genel Toplam:</span><span style="color:#1d4ed8;">${fmt(t.grandTotal, t.currency)}</span></div>
           </div>
-          ${t.note ? `<div style="margin-top:18px;font-size:11px;color:#475569;border-top:1px dashed #cbd5e1;padding-top:8px;"><strong>Notlar / Şartlar:</strong> ${esc(t.note)}</div>` : ""}
+          ${t.note ? `<div style="margin-top:16px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:11px;"><strong>Not / Şartlar:</strong> ${esc(t.note)}</div>` : ""}
+          ${printSignatureFooter()}
         </div>
       `, `teklif-${t.quoteNo}`);
     };
 
-    window.printHareketA4 = (id) => {
-      const h = state.hareketler.find((x) => x.id === id);
-      if (!h) return;
-      const isItem = h.items && h.items.length > 0;
-      const isCheck = h.paymentMethod === "Çek" || h.paymentMethod === "Senet";
-      const titleMap = {
-        SATIS: "SATIŞ FİŞİ",
-        ALIS: "ALIŞ FİŞİ",
-        TAHSILAT: isCheck ? `${h.paymentMethod.toUpperCase()} TAHSİLAT MAKBUZU` : "TAHSİLAT MAKBUZU",
-        ODEME: isCheck ? `${h.paymentMethod.toUpperCase()} ÖDEME MAKBUZU` : "ÖDEME MAKBUZU"
-      };
-      const bodyHtml = isItem ? `
-        <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:18px;">
-          <thead><tr style="background:#f8fafc;color:#0f172a;"><th style="padding:8px;border:1px solid #cbd5e1;">#</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:left;">Ürün / Hizmet</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:right;">Miktar</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:right;">Birim Fiyat</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:right;">Tutar</th></tr></thead>
-          <tbody>${h.items.map((it, i) => `<tr><td style="padding:8px;border:1px solid #e2e8f0;">${i + 1}</td><td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;">${esc(it.name)}</td><td style="padding:8px;border:1px solid #e2e8f0;text-align:right;">${it.qty} ${esc(it.unit)}</td><td style="padding:8px;border:1px solid #e2e8f0;text-align:right;">${fmt(it.unitPrice, h.currency)}</td><td style="padding:8px;border:1px solid #e2e8f0;text-align:right;font-weight:700;">${fmt(it.qty * it.unitPrice, h.currency)}</td></tr>`).join("")}</tbody>
-        </table>
-      ` : isCheck ? `
-        <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:16px;font-size:12px;margin-bottom:18px;">
-          <div style="font-weight:800;color:#be123c;margin-bottom:10px;text-transform:uppercase;">${esc(h.paymentMethod)} Detay Bilgileri</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div><strong>Banka / Şube:</strong> ${esc(h.checkBank || "-")}</div>
-            <div><strong>${esc(h.paymentMethod)} No:</strong> ${esc(h.checkNo || "-")}</div>
-            <div><strong>Vade Tarihi:</strong> ${fmtDate(h.checkDueDate)}</div>
-            <div><strong>Keşideci (Düzenleyen):</strong> ${esc(h.checkDrawer || h.cariName || "-")}</div>
-          </div>
-          ${h.note ? `<div style="margin-top:10px;border-top:1px dashed #fda4af;padding-top:8px;"><strong>Açıklama:</strong> ${esc(h.note)}</div>` : ""}
-        </div>
-      ` : `
-        <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:16px;font-size:13px;margin-bottom:18px;">
-          <strong>Ödeme Yöntemi:</strong> ${esc(h.paymentMethod || "-")}<br/>
-          <strong>Açıklama:</strong> ${esc(h.note || "-")}
-        </div>
-      `;
-      triggerPrint(`
-        <div style="font-family:Inter,sans-serif;padding:8px;">
-          ${printHeader(titleMap[h.type] || h.type, h.docNo, h.date)}
-          <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin-bottom:16px;font-size:12px;"><strong>Firma / Cari:</strong> ${esc(h.cariName)}</div>
-          ${bodyHtml}
-          <div style="text-align:right;font-size:15px;font-weight:800;background:#fff1f2;border:1px solid #fecdd3;padding:12px 16px;border-radius:10px;">Genel Toplam: <span style="color:#be123c;">${fmt(h.grandTotal, h.currency)}</span></div>
-          ${printSignatureFooter()}
-        </div>
-      `, `belge-${h.docNo}`);
-    };
-
-    window.printEkstreA4 = (id) => {
+    window.printEkstreA4 = (id, opts = {}) => {
       const c = state.cariler.find((x) => x.id === id);
       if (!c) return;
-      const ledger = getCariLedger(c);
+      const mode = opts.mode || "ozet";
+      const startDate = opts.startDate || "";
+      const endDate = opts.endDate || "";
+      const fullLedger = getCariLedger(c);
+
+      let devir = fullLedger.opening;
+      const filteredRows = [];
+      fullLedger.rows.forEach((h) => {
+        const d = h.date || "";
+        if (startDate && d < startDate) {
+          devir += (h.borc - h.alacak);
+        } else if (!endDate || d <= endDate) {
+          filteredRows.push(h);
+        }
+      });
+
+      const finalBal = filteredRows.length > 0 ? filteredRows[filteredRows.length - 1].kalan : devir;
+      const rangeLabel = (startDate || endDate) ? `${startDate ? fmtDate(startDate) : "Başlangıç"} – ${endDate ? fmtDate(endDate) : "Bugün"}` : "Tüm Tarihler";
+
+      const rowsHtml = filteredRows.map((h) => {
+        let extra = "";
+        if (mode === "detay") {
+          if (h.items && h.items.length > 0) {
+            extra = `<tr><td colspan="6" style="padding:6px 12px;background:#f8fafc;border:1px solid #cbd5e1;font-size:10px;color:#334155;">
+              ${h.items.map((it) => `<div style="display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px dashed #e2e8f0;"><span>• ${esc(it.name)} (${it.qty} ${esc(it.unit || "Adet")} × ${fmt(it.unitPrice, h.currency)})</span><strong>${fmt(it.qty * it.unitPrice, h.currency)}</strong></div>`).join("")}
+            </td></tr>`;
+          } else if (h.paymentMethod === "Çek" || h.paymentMethod === "Senet") {
+            extra = `<tr><td colspan="6" style="padding:6px 12px;background:#fff1f2;border:1px solid #fecdd3;font-size:10px;color:#881337;">
+              <strong>${esc(h.paymentMethod)} Detayı:</strong> Banka: ${esc(h.checkBank || "-")} | No: ${esc(h.checkNo || "-")} | Vade: ${fmtDate(h.checkDueDate)} | Keşideci: ${esc(h.checkDrawer || "-")}
+            </td></tr>`;
+          }
+        }
+        return `
+          <tr>
+            <td style="padding:7px;border:1px solid #cbd5e1;">${fmtDate(h.date)}</td>
+            <td style="padding:7px;border:1px solid #cbd5e1;">${esc(h.docNo || "-")} (${h.type})</td>
+            <td style="padding:7px;border:1px solid #cbd5e1;">${esc(h.note || h.paymentMethod || "-")}</td>
+            <td style="padding:7px;border:1px solid #cbd5e1;text-align:right;">${h.borc > 0 ? fmt(h.borc, h.currency) : "-"}</td>
+            <td style="padding:7px;border:1px solid #cbd5e1;text-align:right;color:#059669;">${h.alacak > 0 ? fmt(h.alacak, h.currency) : "-"}</td>
+            <td style="padding:7px;border:1px solid #cbd5e1;text-align:right;font-weight:700;color:#1d4ed8;">${fmt(Math.abs(h.kalan), h.currency)}</td>
+          </tr>
+          ${extra}
+        `;
+      }).join("");
+
       triggerPrint(`
         <div style="font-family:Inter,sans-serif;padding:8px;">
-          ${printHeader("CARİ HESAP EKSTRESİ", "EKSTRE", todayStr())}
-          <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:8px;margin-bottom:16px;font-size:12px;">
-            <strong>Firma / Cari:</strong> ${esc(c.name)}<br/>
-            <strong>Vergi D. / No:</strong> ${esc(c.taxOffice || "-")} ${esc(c.taxNo || "")} • <strong>Tel:</strong> ${esc(c.phone || "-")}
+          ${printHeader(mode === "detay" ? "DETAYLI CARİ HESAP EKSTRESİ" : "ÖZET CARİ HESAP EKSTRESİ", "EKSTRE", todayStr())}
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:8px;margin-bottom:16px;font-size:12px;display:flex;justify-content:space-between;gap:12px;">
+            <div>
+              <strong>Firma / Cari:</strong> ${esc(c.name)}<br/>
+              <strong>Vergi D. / No:</strong> ${esc(c.taxOffice || "-")} ${esc(c.taxNo || "")} • <strong>Tel:</strong> ${esc(c.phone || "-")}
+            </div>
+            <div style="text-align:right;">
+              <strong>Tarih Aralığı:</strong><br/>${rangeLabel}
+            </div>
           </div>
           <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:18px;">
             <thead><tr style="background:#0f172a;color:#fff;"><th style="padding:7px;border:1px solid #0f172a;text-align:left;">Tarih</th><th style="padding:7px;border:1px solid #0f172a;text-align:left;">Belge No</th><th style="padding:7px;border:1px solid #0f172a;text-align:left;">Açıklama</th><th style="padding:7px;border:1px solid #0f172a;text-align:right;">Borç (+)</th><th style="padding:7px;border:1px solid #0f172a;text-align:right;">Ödenen (-)</th><th style="padding:7px;border:1px solid #0f172a;text-align:right;">Kalan Bakiye</th></tr></thead>
             <tbody>
               <tr style="background:#fef3c7;">
                 <td style="padding:7px;border:1px solid #cbd5e1;font-weight:700;">Devir</td>
-                <td style="padding:7px;border:1px solid #cbd5e1;">AÇILIŞ</td>
-                <td style="padding:7px;border:1px solid #cbd5e1;">Önceki dönemden devreden</td>
-                <td style="padding:7px;border:1px solid #cbd5e1;text-align:right;">${ledger.opening > 0 ? fmt(ledger.opening) : "-"}</td>
-                <td style="padding:7px;border:1px solid #cbd5e1;text-align:right;">${ledger.opening < 0 ? fmt(Math.abs(ledger.opening)) : "-"}</td>
-                <td style="padding:7px;border:1px solid #cbd5e1;text-align:right;font-weight:700;">${fmt(Math.abs(ledger.opening))}</td>
+                <td style="padding:7px;border:1px solid #cbd5e1;">DEVREDEN</td>
+                <td style="padding:7px;border:1px solid #cbd5e1;">Dönem başı devreden bakiye</td>
+                <td style="padding:7px;border:1px solid #cbd5e1;text-align:right;">${devir > 0 ? fmt(devir) : "-"}</td>
+                <td style="padding:7px;border:1px solid #cbd5e1;text-align:right;">${devir < 0 ? fmt(Math.abs(devir)) : "-"}</td>
+                <td style="padding:7px;border:1px solid #cbd5e1;text-align:right;font-weight:700;">${fmt(Math.abs(devir))}</td>
               </tr>
-              ${ledger.rows.map((h) => `<tr><td style="padding:7px;border:1px solid #cbd5e1;">${fmtDate(h.date)}</td><td style="padding:7px;border:1px solid #cbd5e1;">${esc(h.docNo || "-")} (${h.type})</td><td style="padding:7px;border:1px solid #cbd5e1;">${esc(h.note || h.paymentMethod || "-")}</td><td style="padding:7px;border:1px solid #cbd5e1;text-align:right;">${h.borc > 0 ? fmt(h.borc, h.currency) : "-"}</td><td style="padding:7px;border:1px solid #cbd5e1;text-align:right;color:#059669;">${h.alacak > 0 ? fmt(h.alacak, h.currency) : "-"}</td><td style="padding:7px;border:1px solid #cbd5e1;text-align:right;font-weight:700;color:#1d4ed8;">${fmt(Math.abs(h.kalan), h.currency)}</td></tr>`).join("")}
+              ${rowsHtml}
             </tbody>
           </table>
-          <div style="text-align:right;font-size:14px;font-weight:800;background:#f1f5f9;padding:10px 14px;border-radius:8px;">Kalan Güncel Bakiye: <span style="color:#1d4ed8;">${fmt(Math.abs(ledger.finalBalance))}</span> (${ledger.finalBalance > 0 ? "Alacağımız Var" : ledger.finalBalance < 0 ? "Borcumuz Var" : "Hesap Kapalı"})</div>
+          <div style="text-align:right;font-size:14px;font-weight:800;background:#fff1f2;border:1px solid #fecdd3;padding:10px 14px;border-radius:8px;">Kalan Güncel Bakiye: <span style="color:#be123c;">${fmt(Math.abs(finalBal))}</span> (${finalBal > 0 ? "Alacağımız Var" : finalBal < 0 ? "Borcumuz Var" : "Hesap Kapalı"})</div>
         </div>
       `, `ekstre-${c.name}`);
     };
