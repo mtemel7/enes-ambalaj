@@ -197,29 +197,47 @@
     };
 
     const BRAND_LOGO_SVG = `
-      <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
-        <rect width="48" height="48" rx="12" fill="#0F172A"/>
-        <path d="M12 16.5C12 15.1193 13.1193 14 14.5 14H33.5C34.8807 14 36 15.1193 36 16.5V31.5C36 32.8807 34.8807 34 33.5 34H14.5C13.1193 34 12 32.8807 12 31.5V16.5Z" fill="#2563EB"/>
-        <path d="M18 14V11.5C18 9.567 19.567 8 21.5 8H26.5C28.433 8 30 9.567 30 11.5V14" stroke="#60A5FA" stroke-width="2.8" stroke-linecap="round"/>
-        <text x="24" y="28.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="0.5">EA</text>
+      <svg height="40" viewBox="0 0 220 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
+        <g transform="translate(2, 2)">
+          <circle cx="24" cy="24" r="16" stroke="#DC2626" stroke-width="3"/>
+          <path d="M5 33C-1 26 9 13 24 9C39 5 49 12 43 21" stroke="#E11D48" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <path d="M43 15C49 22 39 35 24 39C9 43 -1 36 5 27" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <rect x="11" y="13" width="22" height="5" rx="1" transform="rotate(-32 11 13)" fill="#DC2626"/>
+          <rect x="15" y="21.5" width="16" height="5" rx="1" transform="rotate(-32 15 21.5)" fill="#1F2937"/>
+          <rect x="18" y="29" width="22" height="5" rx="1" transform="rotate(-32 18 29)" fill="#DC2626"/>
+        </g>
+        <text x="58" y="34" fill="#DC2626" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="26" letter-spacing="1">ENES</text>
+        <text x="134" y="33" fill="#1F2937" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="19">Ambalaj</text>
+      </svg>
+    `;
+    const BRAND_LOGO_ICON_SVG = `
+      <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
+        <rect width="48" height="48" rx="12" fill="#FFFFFF"/>
+        <circle cx="24" cy="24" r="15" stroke="#DC2626" stroke-width="2.8"/>
+        <path d="M6 32C1 25 10 13 24 9C38 5 47 12 42 20" stroke="#E11D48" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M42 16C47 23 38 35 24 39C10 43 1 36 6 28" stroke="#E11D48" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <rect x="12" y="13.5" width="21" height="4.6" rx="1" transform="rotate(-32 12 13.5)" fill="#DC2626"/>
+        <rect x="15.5" y="21.5" width="15" height="4.6" rx="1" transform="rotate(-32 15.5 21.5)" fill="#1F2937"/>
+        <rect x="18.5" y="28.5" width="21" height="4.6" rx="1" transform="rotate(-32 18.5 28.5)" fill="#DC2626"/>
       </svg>
     `;
 
-    // Render static logos
     document.getElementById("auth-logo").innerHTML = BRAND_LOGO_SVG;
-    document.getElementById("mobile-logo").innerHTML = BRAND_LOGO_SVG;
-    document.getElementById("sidebar-logo").innerHTML = BRAND_LOGO_SVG;
+    document.getElementById("mobile-logo").innerHTML = BRAND_LOGO_ICON_SVG;
+    document.getElementById("sidebar-logo").innerHTML = BRAND_LOGO_ICON_SVG;
 
-    // --- FIREBASE CONFIG (YOUR PROJECT: enes-ambalaj-cari) ---
-    const firebaseConfig = {
-      apiKey: "AIzaSyBapewIvGsJrsdzTIBqQeHItAPYY01za1k",
-      authDomain: "enes-ambalaj-cari.firebaseapp.com",
-      projectId: "enes-ambalaj-cari",
-      storageBucket: "enes-ambalaj-cari.firebasestorage.app",
-      messagingSenderId: "458254101511",
-      appId: "1:458254101511:web:f9c5802c3006dc5c580ea2",
-      measurementId: "G-B0M5016DCE"
-    };
+    // --- FIREBASE INITIALIZATION ---
+    const firebaseConfig = typeof __firebase_config !== "undefined"
+      ? JSON.parse(__firebase_config)
+      : {
+          apiKey: "AIzaSyBapewIvGsJrsdzTIBqQeHItAPYY01za1k",
+          authDomain: "enes-ambalaj-cari.firebaseapp.com",
+          projectId: "enes-ambalaj-cari",
+          storageBucket: "enes-ambalaj-cari.firebasestorage.app",
+          messagingSenderId: "458254101511",
+          appId: "1:458254101511:web:f9c5802c3006dc5c580ea2",
+          measurementId: "G-B0M5016DCE"
+        };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -262,7 +280,6 @@
       if (typeof v === "number") return isNaN(v) ? 0 : v;
       const s = String(v || "").trim().replace(/\s+/g, "");
       if (!s) return 0;
-      // Support both 1.250,50 and 1250.50
       if (s.includes(",") && s.includes(".")) {
         return Number(s.replace(/\./g, "").replace(",", ".")) || 0;
       }
@@ -521,12 +538,16 @@
     };
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.onclick = () => {
-        state.activeTab = btn.dataset.tab;
-        sidebar.classList.add("-translate-x-full");
-        backdrop.classList.add("hidden");
-        render();
+        window.navigateTab(btn.dataset.tab);
       };
     });
+
+    window.navigateTab = (tab) => {
+      state.activeTab = tab;
+      sidebar.classList.add("-translate-x-full");
+      backdrop.classList.add("hidden");
+      render();
+    };
 
     function updateNavStyles() {
       document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -576,7 +597,6 @@
             </div>
           </div>
 
-          <!-- KPI Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
               <div class="text-[11px] font-bold text-slate-500 uppercase">Toplam Alacağımız</div>
@@ -601,7 +621,6 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Chart -->
             <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
               <div class="flex items-center justify-between mb-4">
                 <h2 class="font-bold text-slate-800 text-sm">Aylık Satış ve Tahsilat Grafiği</h2>
@@ -610,7 +629,6 @@
               <div class="h-64 relative"><canvas id="monthly-chart"></canvas></div>
             </div>
 
-            <!-- Reminders -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <h2 class="font-bold text-slate-800 text-sm">Aktif Hatırlatmalar</h2>
@@ -628,11 +646,10 @@
             </div>
           </div>
 
-          <!-- Recent Movements -->
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
               <h2 class="font-bold text-slate-800 text-sm">Son Hareketler</h2>
-              <button onclick="state.activeTab='hareketler'; render();" class="text-xs font-semibold text-blue-600 hover:underline cursor-pointer">Tümünü Gör</button>
+              <button onclick="window.navigateTab('hareketler')" class="text-xs font-semibold text-blue-600 hover:underline cursor-pointer">Tümünü Gör</button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-xs text-left min-w-[540px]">
@@ -778,7 +795,6 @@
       `;
     }
 
-    // Search bindings via delegation
     document.addEventListener("input", (e) => {
       if (e.target.id === "cari-search-input") {
         state.cariSearch = e.target.value;
@@ -1405,9 +1421,29 @@
               <div><label class="block font-semibold text-slate-600 mb-1">Para Birimi</label><select name="currency" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"><option value="TRY">TRY (₺)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option></select></div>
             </div>
           ` : `
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label class="block font-semibold text-slate-700 mb-1">Tutar (₺ — örn: 1250,50) *</label><input name="amount" type="text" inputmode="decimal" placeholder="1250,50" required class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
-              <div><label class="block font-semibold text-slate-700 mb-1">Ödeme Yöntemi</label><select name="paymentMethod" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"><option value="Nakit">Nakit</option><option value="Havale / EFT">Havale / EFT</option><option value="Kredi Kartı">Kredi Kartı</option><option value="Çek / Senet">Çek / Senet</option></select></div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Ödeme Yöntemi</label>
+                <select name="paymentMethod" id="har-payment-method" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                  <option value="Nakit">Nakit</option>
+                  <option value="Havale / EFT">Havale / EFT</option>
+                  <option value="Çek">Çek</option>
+                  <option value="Senet">Senet</option>
+                  <option value="Kredi Kartı">Kredi Kartı</option>
+                  <option value="Mail Order">Mail Order</option>
+                  <option value="Mahsup">Mahsup / Virman</option>
+                </select>
+              </div>
+            </div>
+            <div id="cek-detay-wrap" class="hidden bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-2.5">
+              <div class="text-[11px] font-bold text-rose-700">Çek / Senet Bilgileri (A4 Makbuzda Görünür)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div><label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Banka / Şube</label><input name="checkBank" placeholder="Örn: Garanti BBVA" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg" /></div>
+                <div><label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Çek / Senet No</label><input name="checkNo" placeholder="Örn: 0045892" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg" /></div>
+                <div><label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Vade Tarihi</label><input name="checkDueDate" type="date" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg" /></div>
+                <div><label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Keşideci (Düzenleyen)</label><input name="checkDrawer" placeholder="Örn: Firma Adı" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg" /></div>
+              </div>
             </div>
           `}
           <div><label class="block font-semibold text-slate-600 mb-1">Açıklama / Not</label><input name="note" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
@@ -1433,6 +1469,16 @@
         };
         addRow();
         document.getElementById("add-har-row").onclick = addRow;
+      } else {
+        const pmSel = document.getElementById("har-payment-method");
+        const cekWrap = document.getElementById("cek-detay-wrap");
+        if (pmSel && cekWrap) {
+          pmSel.onchange = () => {
+            const v = pmSel.value;
+            if (v === "Çek" || v === "Senet") cekWrap.classList.remove("hidden");
+            else cekWrap.classList.add("hidden");
+          };
+        }
       }
 
       document.getElementById("har-form").onsubmit = async (e) => {
@@ -1458,7 +1504,18 @@
           payload = { ...payload, items, subTotal, vatRate, vatTotal, grandTotal: subTotal + vatTotal };
         } else {
           const amt = parseMoney(fd.get("amount"));
-          payload = { ...payload, paymentMethod: fd.get("paymentMethod"), subTotal: amt, vatTotal: 0, grandTotal: amt };
+          const pm = fd.get("paymentMethod");
+          payload = {
+            ...payload,
+            paymentMethod: pm,
+            subTotal: amt,
+            vatTotal: 0,
+            grandTotal: amt,
+            checkBank: (pm === "Çek" || pm === "Senet") ? (fd.get("checkBank") || "").trim() : "",
+            checkNo: (pm === "Çek" || pm === "Senet") ? (fd.get("checkNo") || "").trim() : "",
+            checkDueDate: (pm === "Çek" || pm === "Senet") ? (fd.get("checkDueDate") || "") : "",
+            checkDrawer: (pm === "Çek" || pm === "Senet") ? (fd.get("checkDrawer") || "").trim() : ""
+          };
         }
         await addDoc(colRef("hareketler"), payload);
         await addLog("EKLEME", "Fiş", `${docNo} nolu ${type} işlemi (${cari?.name || ""}) kaydedildi.`);
@@ -1528,31 +1585,51 @@
       const c = state.cariler.find((x) => x.id === id);
       if (!c) return;
       const ledger = getCariLedger(c);
+      const rows = [
+        ["Devir", "AÇILIŞ", "Önceki dönemden devreden", ledger.opening > 0 ? ledger.opening.toFixed(2) : "0.00", ledger.opening < 0 ? Math.abs(ledger.opening).toFixed(2) : "0.00", ledger.opening.toFixed(2)]
+      ];
+      ledger.rows.forEach((h) => {
+        rows.push([
+          fmtDate(h.date),
+          `${h.docNo || "-"} (${h.type})`,
+          h.note || h.paymentMethod || "-",
+          h.borc > 0 ? h.borc.toFixed(2) : "0.00",
+          h.alacak > 0 ? h.alacak.toFixed(2) : "0.00",
+          h.kalan.toFixed(2)
+        ]);
+      });
       downloadCSV(`ekstre-${(c.name || "cari").toLowerCase().replace(/\s+/g, "-")}.csv`,
-        ["Tarih", "Belge No", "Tür", "Açıklama", "Borç (+)", "Ödenen (-)", "Kalan Bakiye"],
-        [
-          ["Devir", "AÇILIŞ", "DEVİR", "Önceki dönemden devreden", ledger.opening > 0 ? ledger.opening.toFixed(2) : "0", ledger.opening < 0 ? Math.abs(ledger.opening).toFixed(2) : "0", ledger.opening.toFixed(2)],
-          ...ledger.rows.map((h) => [h.date, h.docNo, h.type, h.note || h.paymentMethod || "", h.borc.toFixed(2), h.alacak.toFixed(2), h.kalan.toFixed(2)])
-        ]
+        ["Tarih", "Belge No / Tür", "Açıklama", "Borç (+)", "Ödenen (-)", "Kalan Bakiye"],
+        rows
       );
     };
 
     // --- MODERN A4 PRINT TEMPLATES ---
     function printHeader(docTitle, docNo, docDate) {
       return `
-        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0f172a;padding-bottom:14px;margin-bottom:20px;">
-          <div style="display:flex;align-items:center;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #dc2626;padding-bottom:14px;margin-bottom:20px;">
+          <div style="display:flex;flex-direction:column;gap:4px;">
             ${BRAND_LOGO_SVG}
-            <div>
-              <div style="font-size:20px;font-weight:800;color:#0f172a;line-height:1.1;">${COMPANY.name}</div>
-              <div style="font-size:10.5px;color:#475569;margin-top:3px;">${COMPANY.address}</div>
-              <div style="font-size:10.5px;color:#64748b;">${COMPANY.taxOffice} • VKN: ${COMPANY.vkn}</div>
-            </div>
+            <div style="font-size:10.5px;color:#475569;margin-top:2px;">${COMPANY.address}</div>
+            <div style="font-size:10.5px;color:#64748b;">${COMPANY.taxOffice} • VKN: ${COMPANY.vkn}</div>
           </div>
-          <div style="text-align:right;background:#f8fafc;border:1px solid #e2e8f0;padding:8px 14px;border-radius:10px;">
-            <div style="font-size:13px;font-weight:800;color:#1d4ed8;text-transform:uppercase;">${docTitle}</div>
+          <div style="text-align:right;background:#fff1f2;border:1px solid #fecdd3;padding:10px 16px;border-radius:12px;">
+            <div style="font-size:13px;font-weight:800;color:#be123c;text-transform:uppercase;">${docTitle}</div>
             <div style="font-size:11px;color:#334155;margin-top:3px;"><strong>Belge No:</strong> ${esc(docNo || "-")}</div>
             <div style="font-size:11px;color:#334155;"><strong>Tarih:</strong> ${fmtDate(docDate)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function printSignatureFooter() {
+      return `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px;font-size:11px;color:#475569;">
+          <div style="border-top:1px solid #cbd5e1;padding-top:8px;text-align:center;">
+            <strong style="color:#0f172a;">Teslim Eden / Kaşe - İmza</strong>
+          </div>
+          <div style="border-top:1px solid #cbd5e1;padding-top:8px;text-align:center;">
+            <strong style="color:#0f172a;">Teslim Alan / ${COMPANY.shortName}</strong>
           </div>
         </div>
       `;
@@ -1594,14 +1671,31 @@
       const h = state.hareketler.find((x) => x.id === id);
       if (!h) return;
       const isItem = h.items && h.items.length > 0;
-      const titleMap = { SATIS: "SATIŞ FİŞİ", ALIS: "ALIŞ FİŞİ", TAHSILAT: "TAHSİLAT MAKBUZU", ODEME: "ÖDEME MAKBUZU" };
+      const isCheck = h.paymentMethod === "Çek" || h.paymentMethod === "Senet";
+      const titleMap = {
+        SATIS: "SATIŞ FİŞİ",
+        ALIS: "ALIŞ FİŞİ",
+        TAHSILAT: isCheck ? `${h.paymentMethod.toUpperCase()} TAHSİLAT MAKBUZU` : "TAHSİLAT MAKBUZU",
+        ODEME: isCheck ? `${h.paymentMethod.toUpperCase()} ÖDEME MAKBUZU` : "ÖDEME MAKBUZU"
+      };
       const bodyHtml = isItem ? `
         <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:18px;">
-          <thead><tr style="background:#0f172a;color:#fff;"><th style="padding:7px;border:1px solid #0f172a;">#</th><th style="padding:7px;border:1px solid #0f172a;text-align:left;">Ürün / Hizmet</th><th style="padding:7px;border:1px solid #0f172a;text-align:right;">Miktar</th><th style="padding:7px;border:1px solid #0f172a;text-align:right;">Birim Fiyat</th><th style="padding:7px;border:1px solid #0f172a;text-align:right;">Tutar</th></tr></thead>
-          <tbody>${h.items.map((it, i) => `<tr><td style="padding:7px;border:1px solid #cbd5e1;">${i + 1}</td><td style="padding:7px;border:1px solid #cbd5e1;font-weight:600;">${esc(it.name)}</td><td style="padding:7px;border:1px solid #cbd5e1;text-align:right;">${it.qty} ${esc(it.unit)}</td><td style="padding:7px;border:1px solid #cbd5e1;text-align:right;">${fmt(it.unitPrice, h.currency)}</td><td style="padding:7px;border:1px solid #cbd5e1;text-align:right;font-weight:700;">${fmt(it.qty * it.unitPrice, h.currency)}</td></tr>`).join("")}</tbody>
+          <thead><tr style="background:#f8fafc;color:#0f172a;"><th style="padding:8px;border:1px solid #cbd5e1;">#</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:left;">Ürün / Hizmet</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:right;">Miktar</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:right;">Birim Fiyat</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:right;">Tutar</th></tr></thead>
+          <tbody>${h.items.map((it, i) => `<tr><td style="padding:8px;border:1px solid #e2e8f0;">${i + 1}</td><td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;">${esc(it.name)}</td><td style="padding:8px;border:1px solid #e2e8f0;text-align:right;">${it.qty} ${esc(it.unit)}</td><td style="padding:8px;border:1px solid #e2e8f0;text-align:right;">${fmt(it.unitPrice, h.currency)}</td><td style="padding:8px;border:1px solid #e2e8f0;text-align:right;font-weight:700;">${fmt(it.qty * it.unitPrice, h.currency)}</td></tr>`).join("")}</tbody>
         </table>
+      ` : isCheck ? `
+        <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:16px;font-size:12px;margin-bottom:18px;">
+          <div style="font-weight:800;color:#be123c;margin-bottom:10px;text-transform:uppercase;">${esc(h.paymentMethod)} Detay Bilgileri</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div><strong>Banka / Şube:</strong> ${esc(h.checkBank || "-")}</div>
+            <div><strong>${esc(h.paymentMethod)} No:</strong> ${esc(h.checkNo || "-")}</div>
+            <div><strong>Vade Tarihi:</strong> ${fmtDate(h.checkDueDate)}</div>
+            <div><strong>Keşideci (Düzenleyen):</strong> ${esc(h.checkDrawer || h.cariName || "-")}</div>
+          </div>
+          ${h.note ? `<div style="margin-top:10px;border-top:1px dashed #fda4af;padding-top:8px;"><strong>Açıklama:</strong> ${esc(h.note)}</div>` : ""}
+        </div>
       ` : `
-        <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:16px;font-size:13px;margin-bottom:18px;">
+        <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:16px;font-size:13px;margin-bottom:18px;">
           <strong>Ödeme Yöntemi:</strong> ${esc(h.paymentMethod || "-")}<br/>
           <strong>Açıklama:</strong> ${esc(h.note || "-")}
         </div>
@@ -1609,9 +1703,10 @@
       triggerPrint(`
         <div style="font-family:Inter,sans-serif;padding:8px;">
           ${printHeader(titleMap[h.type] || h.type, h.docNo, h.date)}
-          <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:8px;margin-bottom:16px;font-size:12px;"><strong>Firma / Cari:</strong> ${esc(h.cariName)}</div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin-bottom:16px;font-size:12px;"><strong>Firma / Cari:</strong> ${esc(h.cariName)}</div>
           ${bodyHtml}
-          <div style="text-align:right;font-size:15px;font-weight:800;background:#f1f5f9;padding:10px 14px;border-radius:8px;">Genel Toplam: <span style="color:#1d4ed8;">${fmt(h.grandTotal, h.currency)}</span></div>
+          <div style="text-align:right;font-size:15px;font-weight:800;background:#fff1f2;border:1px solid #fecdd3;padding:12px 16px;border-radius:10px;">Genel Toplam: <span style="color:#be123c;">${fmt(h.grandTotal, h.currency)}</span></div>
+          ${printSignatureFooter()}
         </div>
       `, `belge-${h.docNo}`);
     };
